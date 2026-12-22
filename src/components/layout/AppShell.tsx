@@ -84,8 +84,8 @@ export function AppShell() {
       >
         <div className="flex h-14 items-center justify-between border-b px-4">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#090d3c]">
-              <img src={sebraeLogo} alt="Logo Sebrae" className="h-full w-full object-cover" />
+            <div className="flex h-8 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#090d3c]">
+              <img src={sebraeLogo} alt="Logo Sebrae" className="h-full w-full object-contain" />
             </div>
             {!sidebarCollapsed && (
               <div className="min-w-0">
