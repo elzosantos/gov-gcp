@@ -59,11 +59,11 @@ function syncDocumentTheme(theme: ThemeMode) {
 export const useGovernanceStore = create<GovernanceStoreState>((set) => ({
   user: {
     id: 'usr-finops-01',
-    name: 'Marina Costa',
-    email: 'marina.costa@cloudspace.example',
-    role: 'FinOps Lead',
+    name: 'Elzo Santos',
+    email: 'elzo.santos@cloudspace.example',
+    role: 'Cloud Architect',
     organization: 'Cloud Space (Fictício)',
-    avatarInitials: 'MC',
+    avatarInitials: 'ES',
   },
   theme: 'light',
   currency: 'BRL',

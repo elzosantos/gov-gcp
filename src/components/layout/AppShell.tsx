@@ -24,7 +24,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useGovernanceStore } from '@/store/useGovernanceStore';
 import type { LucideIcon } from 'lucide-react';
-import { ACME_PROJECT_IDS } from '@/data/seed';
+import { ACME_PROJECT_IDS, GCP_REGIONS } from '@/data/seed';
 import sebraeLogo from '@/assets/logo-sebrae.jpg';
 
 const NAV_ITEMS: Array<{ to: string; label: string; icon: LucideIcon; disabled?: boolean }> = [
@@ -56,6 +56,8 @@ export function AppShell() {
   const projectIds = useGovernanceStore((s) => s.filters.projectIds);
   const setFilters = useGovernanceStore((s) => s.setFilters);
   const selectedProject = projectIds.length === 1 ? projectIds[0] : '';
+  const regionIds = useGovernanceStore((s) => s.filters.regions);
+  const selectedRegion = regionIds.length === 1 ? regionIds[0] : '';
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -83,7 +85,11 @@ export function AppShell() {
         )}
       >
         <div className="flex h-14 items-center justify-between border-b px-4">
-          <div className="flex items-center gap-2.5 overflow-hidden">
+          <NavLink
+            to="/"
+            className="flex min-w-0 items-center gap-2.5 overflow-hidden"
+            title="Ir para Visão Inicial"
+          >
             <div className="flex h-8 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#090d3c]">
               <img src={sebraeLogo} alt="Logo Sebrae" className="h-full w-full object-contain" />
             </div>
@@ -91,11 +97,11 @@ export function AppShell() {
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold leading-none">Cloud Space</p>
                 <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                  Governance GCP
+                  Governança
                 </p>
               </div>
             )}
-          </div>
+          </NavLink>
           <Button
             variant="ghost"
             size="icon"
@@ -179,6 +185,25 @@ export function AppShell() {
               {ACME_PROJECT_IDS.map((projectId) => (
                 <option key={projectId} value={projectId}>
                   {projectId}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="region-filter" className="hidden text-[11px] text-muted-foreground md:block">
+              Região
+            </label>
+            <select
+              id="region-filter"
+              value={selectedRegion}
+              onChange={(event) =>
+                setFilters({ regions: event.target.value ? [event.target.value] : [] })
+              }
+              className="h-9 max-w-44 rounded-md border bg-background px-2 text-xs font-mono outline-none transition-colors focus:border-primary"
+              aria-label="Filtrar por região GCP"
+            >
+              <option value="">Todas as regiões</option>
+              {GCP_REGIONS.map((region) => (
+                <option key={region} value={region}>
+                  {region}
                 </option>
               ))}
             </select>

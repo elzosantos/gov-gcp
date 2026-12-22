@@ -47,7 +47,7 @@ export const ACME_FOLDERS = [
 ] as const;
 
 export const ACME_PROJECT_IDS = ACME_FOLDERS.flatMap((folder) => [...folder.projects]);
-const REGIONS = ['southamerica-east1', 'us-central1', 'us-east1', 'europe-west1'] as const;
+export const GCP_REGIONS = ['southamerica-east1', 'us-central1', 'us-east1', 'europe-west1'] as const;
 const SYNC_TIME = '2026-12-22T12:00:00.000Z';
 const SEED = 0xC10D1234;
 
@@ -82,7 +82,7 @@ function labels(project: string, i: number): Record<string, string> {
 }
 
 function base(table: string, index: number, project = ACME_PROJECT_IDS[index % ACME_PROJECT_IDS.length] as string) {
-  const region = pick(REGIONS);
+  const region = pick(GCP_REGIONS);
   return {
     _cq_id: `cq-${table}-${String(index + 1).padStart(4, '0')}`,
     _cq_parent_id: null,
@@ -104,7 +104,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   const computeInstances: GcpComputeInstance[] = [];
   for (let i = 0; i < 35; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     const machineType = pick(['n2-standard-4', 'n2-standard-8', 'e2-medium', 'c2-standard-4', 'g2-standard-4']);
     const status = i % 9 === 0 ? 'TERMINATED' : i % 17 === 0 ? 'SUSPENDED' : 'RUNNING';
     const cpu = i % 8 === 0 ? int(2, 5) : i % 3 === 0 ? int(8, 18) : int(25, 72);
@@ -148,7 +148,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   for (let i = 0; i < 55; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
     const orphan = i < 12;
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     const size = pick([20, 50, 100, 200, 500]);
     const item = {
       ...base('compute-disk', i, project),
@@ -180,7 +180,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   for (let i = 0; i < 25; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
     const old = i % 5 === 0;
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     const item = {
       ...base('compute-snapshot', i, project),
       name: `snapshot-acme-${String(i + 1).padStart(2, '0')}`,
@@ -206,7 +206,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   const computeAddresses: GcpComputeAddress[] = [];
   for (let i = 0; i < 18; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     const inUse = i >= 6;
     const item = {
       ...base('compute-address', i, project),
@@ -234,7 +234,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   for (let i = 0; i < 22; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
     const requests = i % 8 === 0 ? 0 : int(500, 90000);
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     const item = {
       ...base('cloudrun-service', i, project),
       name: `run-acme-${String(i + 1).padStart(2, '0')}`,
@@ -418,7 +418,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
           service_description: service,
           sku_description: sku,
           usage_start_date: monthDate,
-          region: pick(REGIONS),
+          region: pick(GCP_REGIONS),
           cost_usd: cost,
           credits_usd: fixed(cost * 0.04),
           net_cost_usd: fixed(cost * 0.96),
@@ -495,7 +495,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   const sqlInstances: GcpSqlInstance[] = [];
   for (let i = 0; i < 12; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     const cpu = i % 4 === 0 ? int(2, 5) : int(20, 75);
     const publicIp = i % 5 === 0;
     const item = {
@@ -942,7 +942,7 @@ export function createSeedSnapshot(): GovernanceDatasetSnapshot {
   const vpcSubnets: GcpVpcSubnet[] = [];
   for (let i = 0; i < 12; i++) {
     const project = ACME_PROJECT_IDS[i % ACME_PROJECT_IDS.length] as string;
-    const region = pick(REGIONS);
+    const region = pick(GCP_REGIONS);
     vpcSubnets.push(annotate({
       ...base('vpc-subnet', i, project),
       name: `subnet-acme-${String(i + 1).padStart(2, '0')}`,
