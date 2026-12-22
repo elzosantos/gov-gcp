@@ -78,7 +78,7 @@ export function AppShell() {
     <div className="flex min-h-screen bg-background text-foreground">
       <aside
         className={cn(
-          'flex flex-col border-r bg-card transition-all duration-200',
+          'flex flex-col border-r border-[#102b72] bg-[#0b1f5c] text-white transition-all duration-200',
           sidebarCollapsed ? 'w-16' : 'w-64',
         )}
       >
@@ -101,7 +101,7 @@ export function AppShell() {
             size="icon"
             onClick={toggleSidebar}
             aria-label="Alternar barra lateral"
-            className="h-8 w-8 shrink-0"
+            className="h-8 w-8 shrink-0 text-white hover:bg-white/10 hover:text-white"
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -134,8 +134,8 @@ export function AppShell() {
                   cn(
                     'flex items-center gap-3 rounded-md px-3 py-2 text-xs font-medium transition-colors',
                     isActive
-                      ? 'bg-primary/15 text-primary'
-                      : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+                      ? 'bg-[#1746bd] text-white'
+                      : 'text-white/70 hover:bg-white/10 hover:text-white',
                   )
                 }
               >

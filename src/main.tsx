@@ -4,7 +4,7 @@ import { App } from './App';
 import './index.css';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 
-document.documentElement.classList.add('dark');
+document.documentElement.classList.remove('dark');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

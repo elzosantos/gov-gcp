@@ -117,14 +117,18 @@ export function HomePage() {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-5">
-      <div className="flex items-end justify-between">
+      <div className="relative overflow-hidden rounded-xl bg-[#0b1f5c] px-7 py-8 text-white shadow-sm">
+        <div className="absolute inset-y-0 right-0 w-1/3 opacity-20" style={{ background: 'radial-gradient(circle at 70% 40%, #5a8cff 0, transparent 55%)' }} />
+        <div className="relative flex items-end justify-between">
         <div>
-          <h1 className="text-xl font-semibold">Visão Executiva</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Acme Cloud Corp • Organização fictícia • Dados simulados</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200">Cloud Space</p>
+          <h1 className="text-3xl font-bold">Visão Executiva</h1>
+          <p className="mt-2 text-sm text-blue-100">Acme Cloud Corp • Organização fictícia • Dados simulados</p>
         </div>
-        <span className="rounded-full border border-status-subutilizado/30 bg-status-subutilizado/10 px-3 py-1 text-xs text-status-subutilizado">
+        <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-white">
           Valores fictícios estimados para o MVP
         </span>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-7">

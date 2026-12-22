@@ -65,7 +65,7 @@ export const useGovernanceStore = create<GovernanceStoreState>((set) => ({
     organization: 'Cloud Space (Fictício)',
     avatarInitials: 'MC',
   },
-  theme: 'dark',
+  theme: 'light',
   currency: 'BRL',
   usdToBrlRate: 5.85,
   filters: DEFAULT_FILTERS,
