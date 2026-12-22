@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 93%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 214 32% 91%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 25% 86%;
+    --input: 214 25% 86%;
+    --ring: 217 91% 50%;
+    --radius: 0.5rem;
+
+    /* Semantic Governance Statuses (WCAG AA contrast) */
+    --status-em-uso: 152 69% 31%;
+    --status-subutilizado: 38 92% 40%;
+    --status-ocioso: 24 90% 45%;
+    --status-orfao: 262 60% 48%;
+    --status-risco-critico: 0 78% 48%;
+    --status-descomissionamento: 334 75% 46%;
+  }
+
+  .dark {
+    --background: 222 30% 8%;
+    --foreground: 210 40% 96%;
+    --card: 222 28% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 28% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 213 94% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 24% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 222 24% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 222 24% 19%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 20% 20%;
+    --input: 222 20% 20%;
+    --ring: 213 94% 60%;
+
+    /* Semantic Governance Statuses (Dark mode high contrast) */
+    --status-em-uso: 152 68% 48%;
+    --status-subutilizado: 43 96% 56%;
+    --status-ocioso: 25 95% 58%;
+    --status-orfao: 265 82% 70%;
+    --status-risco-critico: 0 84% 63%;
+    --status-descomissionamento: 332 82% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 1024px) {
+  aside {
+    width: 4rem !important;
+  }
+  aside nav span,
+  aside nav .truncate,
+  aside > div:last-child div.min-w-0,
+  aside > div:first-child div.min-w-0 {
+    display: none;
+  }
+}
