@@ -1,5 +1,4 @@
 import {
-  Cloud,
   DollarSign,
   LayoutDashboard,
   Moon,
@@ -26,6 +25,7 @@ import { cn } from '@/lib/utils';
 import { useGovernanceStore } from '@/store/useGovernanceStore';
 import type { LucideIcon } from 'lucide-react';
 import { ACME_PROJECT_IDS } from '@/data/seed';
+import sebraeLogo from '@/assets/logo-sebrae.jpg';
 
 const NAV_ITEMS: Array<{ to: string; label: string; icon: LucideIcon; disabled?: boolean }> = [
   { to: '/', label: 'Visão Inicial', icon: LayoutDashboard },
@@ -84,12 +84,12 @@ export function AppShell() {
       >
         <div className="flex h-14 items-center justify-between border-b px-4">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Cloud className="h-4 w-4" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#090d3c]">
+              <img src={sebraeLogo} alt="Logo Sebrae" className="h-full w-full object-cover" />
             </div>
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold leading-none">Cloud Scope</p>
+                <p className="truncate text-sm font-semibold leading-none">Cloud Space</p>
                 <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
                   Governance GCP
                 </p>
@@ -148,7 +148,7 @@ export function AppShell() {
 
         <div className="border-t p-3">
           {!sidebarCollapsed && (
-            <p className="truncate text-[11px] text-muted-foreground">Cloud Scope</p>
+            <p className="truncate text-[11px] text-muted-foreground">Cloud Space</p>
           )}
         </div>
       </aside>

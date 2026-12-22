@@ -1,8 +1,8 @@
-# ARCHITECTURE.md — Cloud Scope
+# ARCHITECTURE.md — Cloud Space
 
 ## 1. Visão Geral
 
-O **Cloud Scope** é um console executivo de Governança GCP, **FinOps** e **SecOps**.
+O **Cloud Space** é um console executivo de Governança GCP, **FinOps** e **SecOps**.
 Na fase atual (**MVP Frontend**), a aplicação roda **100% no browser**, sem backend real e sem chamadas diretas a APIs externas ou ao BigQuery. Todos os dados são fictícios e sinalizados na interface como **"Modo MVP • Dados Simulados"**.
 
 A arquitetura foi projetada desde o primeiro dia para permitir a transição limpa para produção, onde um **BFF (Backend for Frontend)** em **Cloud Run** executará queries parametrizadas no **BigQuery** populado pelo **CloudQuery** (`gcp_*`) e por pipelines complementares (`ext_*`).

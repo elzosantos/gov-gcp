@@ -60,9 +60,9 @@ export const useGovernanceStore = create<GovernanceStoreState>((set) => ({
   user: {
     id: 'usr-finops-01',
     name: 'Marina Costa',
-    email: 'marina.costa@cloudscope.example',
+    email: 'marina.costa@cloudspace.example',
     role: 'FinOps Lead',
-    organization: 'Cloud Scope (Fictício)',
+    organization: 'Cloud Space (Fictício)',
     avatarInitials: 'MC',
   },
   theme: 'dark',
