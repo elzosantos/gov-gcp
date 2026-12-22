@@ -10,7 +10,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { hasError
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('CloudPulse render error', error, info.componentStack);
+    console.error('Cloud Scope render error', error, info.componentStack);
   }
 
   render() {

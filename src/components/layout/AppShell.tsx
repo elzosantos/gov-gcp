@@ -89,7 +89,7 @@ export function AppShell() {
             </div>
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold leading-none">CloudPulse</p>
+                <p className="truncate text-sm font-semibold leading-none">Cloud Scope</p>
                 <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
                   Governance GCP
                 </p>
@@ -148,7 +148,7 @@ export function AppShell() {
 
         <div className="border-t p-3">
           {!sidebarCollapsed && (
-            <p className="truncate text-[11px] text-muted-foreground">CloudPulse Corp</p>
+            <p className="truncate text-[11px] text-muted-foreground">Cloud Scope</p>
           )}
         </div>
       </aside>

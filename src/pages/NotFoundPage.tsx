@@ -10,7 +10,7 @@ export function NotFoundPage() {
       <p className="mt-4 font-mono text-sm text-status-subutilizado">404</p>
       <h1 className="mt-1 text-xl font-semibold">Página não encontrada</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Este endereço não faz parte da estrutura atual do CloudPulse Governance.
+        Este endereço não faz parte da estrutura atual do Cloud Scope.
       </p>
       <Button className="mt-5" onClick={() => navigate('/')}>Voltar ao início</Button>
     </div>
