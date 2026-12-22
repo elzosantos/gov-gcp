@@ -13,6 +13,7 @@ import { SecretsPage } from '@/pages/SecretsPage';
 import { NetworkVitalsPage } from '@/pages/NetworkVitalsPage';
 import { DataSyncPage } from '@/pages/DataSyncPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { SettingsPage } from '@/pages/SettingsPage';
 
 export function App() {
   return (
@@ -31,6 +32,7 @@ export function App() {
           <Route path="/secrets" element={<SecretsPage />} />
           <Route path="/network-vitals" element={<NetworkVitalsPage />} />
           <Route path="/data-sync" element={<DataSyncPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

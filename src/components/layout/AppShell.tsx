@@ -15,6 +15,7 @@ import {
   LockKeyhole,
   Network,
   RefreshCw,
+  Settings,
   Sun,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -152,10 +153,21 @@ export function AppShell() {
           })}
         </nav>
 
-        <div className="border-t p-3">
-          {!sidebarCollapsed && (
-            <p className="truncate text-[11px] text-muted-foreground">Cloud Space</p>
-          )}
+        <div className="border-t border-white/10 p-2.5">
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              cn(
+                'flex items-center gap-3 rounded-md px-3 py-2 text-xs font-medium transition-colors',
+                isActive
+                  ? 'bg-[#1746bd] text-white'
+                  : 'text-white/70 hover:bg-white/10 hover:text-white',
+              )
+            }
+          >
+            <Settings className="h-4 w-4 shrink-0" />
+            {!sidebarCollapsed && <span className="truncate">Configurações</span>}
+          </NavLink>
         </div>
       </aside>
 

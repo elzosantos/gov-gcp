@@ -9,6 +9,18 @@ import type {
 
 export type ThemeMode = 'dark' | 'light';
 
+const getStoredPreference = (key: string) => {
+  if (typeof window === 'undefined') return null;
+  return window.localStorage.getItem(key);
+};
+
+const storedCurrency = getStoredPreference('cloud-space-currency');
+const storedTheme = getStoredPreference('cloud-space-theme');
+const storedDateRange = getStoredPreference('cloud-space-date-range');
+const defaultDateRange = storedDateRange === '7' || storedDateRange === '90'
+  ? (Number(storedDateRange) as 7 | 90)
+  : 30;
+
 export interface InspectedResource {
   resourceType: string;
   tableName: string;
@@ -43,7 +55,7 @@ const DEFAULT_FILTERS: GlobalFilters = {
   environments: [],
   statuses: [],
   searchQuery: '',
-  dateRangeDays: 30,
+  dateRangeDays: defaultDateRange,
 };
 
 function syncDocumentTheme(theme: ThemeMode) {
@@ -65,8 +77,8 @@ export const useGovernanceStore = create<GovernanceStoreState>((set) => ({
     organization: 'Cloud Space (Fictício)',
     avatarInitials: 'ES',
   },
-  theme: 'light',
-  currency: 'BRL',
+  theme: storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'light',
+  currency: storedCurrency === 'USD' ? 'USD' : 'BRL',
   usdToBrlRate: 5.85,
   filters: DEFAULT_FILTERS,
   inspector: null,
@@ -74,6 +86,7 @@ export const useGovernanceStore = create<GovernanceStoreState>((set) => ({
 
   setTheme: (theme) => {
     syncDocumentTheme(theme);
+    if (typeof window !== 'undefined') window.localStorage.setItem('cloud-space-theme', theme);
     set({ theme });
   },
 
@@ -81,18 +94,26 @@ export const useGovernanceStore = create<GovernanceStoreState>((set) => ({
     set((state) => {
       const next: ThemeMode = state.theme === 'dark' ? 'light' : 'dark';
       syncDocumentTheme(next);
+      if (typeof window !== 'undefined') window.localStorage.setItem('cloud-space-theme', next);
       return { theme: next };
     }),
 
-  setCurrency: (currency) => set({ currency }),
+  setCurrency: (currency) => {
+    if (typeof window !== 'undefined') window.localStorage.setItem('cloud-space-currency', currency);
+    set({ currency });
+  },
 
   toggleCurrency: () =>
     set((state) => ({ currency: state.currency === 'BRL' ? 'USD' : 'BRL' })),
 
-  setFilters: (partial) =>
+  setFilters: (partial) => {
+    if (partial.dateRangeDays && typeof window !== 'undefined') {
+      window.localStorage.setItem('cloud-space-date-range', String(partial.dateRangeDays));
+    }
     set((state) => ({
       filters: { ...state.filters, ...partial },
-    })),
+    }));
+  },
 
   resetFilters: () => set({ filters: DEFAULT_FILTERS }),
 
